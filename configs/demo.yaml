@@ -1,0 +1,23 @@
+scene:
+  random_seed: 7
+  parcels_x: 3
+  parcels_y: 2
+  parcel_width: 32.0
+  parcel_height: 24.0
+  roof_points_per_plane: 240
+  ground_points_per_parcel: 180
+  occlusion_fraction: 0.08
+
+segmentation:
+  min_height_above_ground: 2.5
+  cluster_eps: 3.8
+  min_cluster_size: 45
+
+scoring:
+  base_service_life_years: 25
+  high_roughness_threshold: 0.42
+  moderate_roughness_threshold: 0.26
+
+outputs:
+  planes_geojson: data/processed/demo_roof_planes.geojson
+  property_scores_json: data/processed/demo_property_scores.json

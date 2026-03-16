@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "roofscan-lite"
+version = "0.1.0"
+description = "Sample airborne LiDAR roof triage pipeline with YOLO11 support."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "geopandas>=1.0.0",
+  "laspy>=2.5.4",
+  "numpy>=1.26.4",
+  "open3d>=0.18.0",
+  "pyyaml>=6.0.2",
+  "scikit-learn>=1.5.1",
+  "shapely>=2.0.5",
+  "ultralytics>=8.3.0",
+]
+
+[project.scripts]
+roofscan-lite = "roofscan_lite.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

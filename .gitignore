@@ -1,0 +1,7 @@
+.DS_Store
+.venv/
+__pycache__/
+*.pyc
+runs/
+data/processed/*.geojson
+data/processed/*.json

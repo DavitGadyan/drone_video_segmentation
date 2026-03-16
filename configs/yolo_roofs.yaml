@@ -1,0 +1,8 @@
+path: data/processed/roof_tiles
+train: images/train
+val: images/val
+
+names:
+  0: roof
+  1: obstruction
+  2: canopy_overlap
