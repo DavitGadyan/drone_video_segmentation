@@ -1,6 +1,6 @@
 # RoofScan Lite
 
-`RoofScan Lite` is a compact sample project for parcel-aware roof analysis from airborne LiDAR. It is intentionally framed as a storm-response and roof-serviceability workflow rather than a direct clone of a hail-insurance platform brief, but it uses the same family of tools and design patterns:
+`RoofScan Lite` is a compact project for parcel-aware roof analysis from airborne LiDAR, focused on storm-response workflows and roof serviceability assessment. It uses a practical geospatial and computer vision stack built around:
 
 - `Python` for training and inference
 - `Open3D` and `laspy` for point-cloud handling
@@ -17,14 +17,14 @@ The repository is small on purpose. It gives a CTO or reviewer something concret
 
 ## Project Idea
 
-Instead of scoring hail severity exactly as an insurance workflow would, this sample focuses on:
+This project focuses on:
 
 - isolating roof planes from airborne point clouds
 - attaching those planes to parcel footprints
 - estimating a simple roof condition band
 - flagging likely obstructions and messy roof sections using `YOLO11` on derived image tiles
 
-That makes the repo feel adjacent to a production roof-inspection platform without mirroring a job post line-for-line.
+The result is a simple, readable starting point for roof analysis workflows built on airborne LiDAR.
 
 ## Layout
 
@@ -74,7 +74,7 @@ This keeps the sample runnable without shipping real `.LAS` data.
 
 ### 2. Roof plane segmentation
 
-The pipeline clusters elevated points in XY space, fits simple planes, then derives a convex-hull polygon for each plane. This is deliberately lightweight, but mirrors the kind of preprocessing you would later swap with a more robust `PDAL` or learned segmentation stage.
+The pipeline clusters elevated points in XY space, fits simple planes, then derives a convex-hull polygon for each plane. The implementation is lightweight and easy to follow, while leaving room for a stronger `PDAL` or learned segmentation stage later.
 
 ### 3. Parcel join
 
@@ -115,7 +115,7 @@ roofscan-lite train-yolo --data configs/yolo_roofs.yaml --model yolo11n-seg.pt -
 
 ## Suggested Next Step For A Real Engagement
 
-If you wanted to turn this into a stronger contract sample, the next iteration would be:
+If you wanted to extend this further, the next iteration would be:
 
 1. replace the synthetic source with real `LAS/LAZ` ingestion
 2. rasterize canopy/roof tiles from point clouds
